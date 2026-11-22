@@ -19,11 +19,4 @@ PopupWindow {
     implicitHeight: isOpen ? wantedHeight : 1
     visible: true
     color: "transparent"
-
-    Behavior on implicitHeight {
-        SpringAnimation {
-            spring: 5
-            damping: 0.4
-        }
-    }
 }

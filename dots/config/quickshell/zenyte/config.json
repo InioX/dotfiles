@@ -3,8 +3,8 @@
         "bottom": false,
         "color_widget_background": false,
         "floating": true,
-        "full_width": false,
-        "height": 60,
+        "full_width": true,
+        "height": 54,
         "margins": {
             "floating": 10,
             "popout": 10
@@ -25,7 +25,7 @@
         "bottom": true,
         "floating": true,
         "full_width": false,
-        "height": 74,
+        "height": 70,
         "icons": {
             "colorize": true,
             "size": 40

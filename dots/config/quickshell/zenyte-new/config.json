@@ -1,0 +1,104 @@
+{
+    "bar": {
+        "bottom": true,
+        "color_widget_background": true,
+        "floating": false,
+        "full_width": false,
+        "height": 76,
+        "margin": {
+            "sides": 12,
+            "top_bottom": 6
+        },
+        "trigger_size": 1,
+        "visible": {
+            "always": false,
+            "empty_workspace": false,
+            "on_top": false,
+            "overview": false
+        }
+    },
+    "dock": {
+        "icons": {
+            "colorize": true,
+            "size": 40
+        }
+    },
+    "launcher": {
+        "editor_command": [
+            "zeditor",
+            "%path"
+        ],
+        "pinned_apps": [
+            "vesktop",
+            "zen-beta",
+            "Overwatch",
+            "Genshin",
+            "War Thunder",
+            "Dead by Daylight",
+            "Marvel Rivals",
+            "space.bigrat.mocktail"
+        ]
+    },
+    "style": {
+        "blur": {
+            "bar": false,
+            "dock": false,
+            "popout": false,
+            "widget": false
+        },
+        "borders": {
+            "bar": {
+                "floating": 1,
+                "normal": 0
+            },
+            "dock": {
+                "floating": 1,
+                "normal": 0
+            },
+            "popout": 1,
+            "tooltip": 0,
+            "widget": 0
+        },
+        "font": {
+            "size": {
+                "big": 20,
+                "icon": 34,
+                "icon_medium": 26,
+                "icon_small": 22,
+                "medium": 16,
+                "small": 14,
+                "smallest": 12
+            }
+        },
+        "radius": {
+            "bar": {
+                "floating": 30,
+                "normal": 0
+            },
+            "dock": {
+                "floating": 30,
+                "normal": 0
+            },
+            "popout": 30,
+            "qs_button": 20,
+            "widget": 20
+        },
+        "rounding": {
+            "small": 16
+        },
+        "transparency": {
+            "blur_enabled": {
+                "bar": 0.7,
+                "dock": 0.7,
+                "popout": 0.7,
+                "popout_widget": 0.9,
+                "widget": 0.9
+            },
+            "normal": {
+                "bar": 1,
+                "dock": 1,
+                "popout": 1
+            }
+        }
+    }
+}
