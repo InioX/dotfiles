@@ -11,16 +11,4 @@ ShellRoot {
     id: root
 
     Dock {}
-
-    IpcHandler {
-        target: "root"
-
-        function toggleLauncher(): void {
-            root.showLauncher = !root.showLauncher;
-        }
-
-        function saveConfig(): void {
-            Config.saveConfig();
-        }
-    }
 }

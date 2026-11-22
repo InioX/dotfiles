@@ -58,6 +58,13 @@ Singleton {
     }
 
     component Dock: JsonObject {
+        property JsonObject visible: JsonObject {
+            property bool overview: false
+            property bool empty_workspace: true
+            property bool always: false
+            property bool on_top: false
+        }
+
         property JsonObject icons: JsonObject {
             property int size: 48
             property bool colorize: true

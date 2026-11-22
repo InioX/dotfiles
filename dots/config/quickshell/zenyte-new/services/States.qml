@@ -10,9 +10,10 @@ import Quickshell.Io
 Singleton {
     id: root
 
+    property bool dockEmptyWorkspace: Config.dock.visible.empty_workspace && root.showOnEmptyWorkspace
     property bool dockHitboxHovered: false
     property bool dockElementHovered: false
-    property bool dockHovered: dockHitboxHovered || dockElementHovered
+    property bool dockHovered: dockHitboxHovered || dockElementHovered || dockEmptyWorkspace
 
     property bool barWasAlreadyShowing: false
     property bool isLauncherOpened: false
@@ -160,6 +161,10 @@ Singleton {
 
         function toggleProjectSearch(): void {
             root.toggleTab(1);
+        }
+
+        function saveConfig(): void {
+            Config.saveConfig();
         }
     }
 }

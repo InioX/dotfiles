@@ -21,6 +21,12 @@
         "icons": {
             "colorize": true,
             "size": 40
+        },
+        "visible": {
+            "always": false,
+            "empty_workspace": true,
+            "on_top": false,
+            "overview": false
         }
     },
     "launcher": {
@@ -63,6 +69,7 @@
             "size": {
                 "big": 20,
                 "icon": 34,
+                "icon_big": 40,
                 "icon_medium": 26,
                 "icon_small": 22,
                 "medium": 16,
