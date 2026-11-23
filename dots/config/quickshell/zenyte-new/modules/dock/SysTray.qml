@@ -39,7 +39,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: "󱅫"
             font.pixelSize: Config.style.font.size.icon
-            color: Colors.md3.secondary
+            color: Colors.md3.primary
         }
 
         Column {
@@ -50,7 +50,6 @@ Rectangle {
             StyledText {
                 text: "No notifications"
                 font.pixelSize: Config.style.font.size.small
-                font.bold: true
                 color: Colors.md3.secondary
             }
 

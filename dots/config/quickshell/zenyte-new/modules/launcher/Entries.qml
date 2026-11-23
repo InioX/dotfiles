@@ -15,7 +15,7 @@ Rectangle {
         {
             name: "save-config",
             icon: "󰆓",
-            desc: "Save zenyte config file",
+            desc: "Save the configuration file",
             run: () => Config.saveConfig()
         },
         {
@@ -331,7 +331,6 @@ Rectangle {
             readonly property bool isLast: index === ListView.view.count - 1
 
             width: ListView.view.width - 2
-            anchors.horizontalCenter: parent.horizontalCenter
 
             height: modelData.kind === "wallpaper" ? 72 : 50
 
@@ -368,7 +367,7 @@ Rectangle {
                     Layout.alignment: Qt.AlignVCenter
 
                     hovered: rect.selected
-                    icon: rect.modelData.icon
+                    icon: rect.modelData.kind === "app" ? rect.modelData.icon : ""
                     wantedSize: 30
                 }
 

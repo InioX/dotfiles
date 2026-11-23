@@ -21,6 +21,10 @@ Rectangle {
         onContainsMouseChanged: {
             States.dockElementHovered = containsMouse;
         }
+
+        onClicked: {
+            States.launcherKeybindOpened = !States.launcherKeybindOpened;
+        }
     }
 
     StyledText {

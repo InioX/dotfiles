@@ -24,13 +24,7 @@ Singleton {
             let name = appId;
             let lookupId = appId;
 
-            if (title === "Genshin Impact") {
-                appId = "anime-game-launcher";
-            }
-
-            if (title === "War Thunder (Vulkan, 64bit)") {
-                appId = "War Thunder";
-            }
+            appId = AppSearch.substitute(appId) ?? AppSearch.substitute(title) ?? appId;
 
             icon = AppSearch.guessIcon(appId);
 

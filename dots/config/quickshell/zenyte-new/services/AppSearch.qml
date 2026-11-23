@@ -23,7 +23,8 @@ Singleton {
             "steam_proton": "Genshin",
             "WEBRTC VoiceEngine": "discord",
             "GenshinImpact.exe": "an-anime-game-launcher",
-            "War Thunder (Vulkan, 64bit)": "War Thunder"
+            "War Thunder (Vulkan, 64bit)": "War Thunder",
+            "com.term.dropdown": "yakuake"
         })
     property var regexSubstitutions: [
         {
@@ -56,6 +57,24 @@ Singleton {
                 name: Fuzzy.prepare(`${a.icon} `),
                 entry: a
             }))
+
+    function substitute(str) {
+        if (!str || str.length == 0)
+            return null;
+
+        if (substitutions[str])
+            return substitutions[str];
+        if (substitutions[str.toLowerCase()])
+            return substitutions[str.toLowerCase()];
+
+        for (let i = 0; i < regexSubstitutions.length; i++) {
+            const s = regexSubstitutions[i];
+            const replaced = str.replace(s.regex, s.replace);
+            if (replaced != str)
+                return replaced;
+        }
+        return null;
+    }
 
     function fuzzyQuery(search: string): var { // Idk why list<DesktopEntry> doesn't work
         if (root.sloppySearch) {
