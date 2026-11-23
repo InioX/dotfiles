@@ -45,7 +45,7 @@ hl.bind(mainMod .. " + V", hl.dsp.workspace.toggle_special("video"))
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.window.move({ workspace = "special:video" }))
 
 -- App launching
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs --path ~/.config/quickshell/zenyte ipc call root toggleLauncher"))
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs --path ~/.config/quickshell/zenyte-new ipc call root toggleLauncher"))
 hl.bind(
 	mainMod .. " + SHIFT + P",
 	hl.dsp.exec_cmd("qs --path ~/.config/quickshell/zenyte ipc call root toggleProjectSearch")

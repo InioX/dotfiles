@@ -2,6 +2,7 @@ import "services"
 import "modules/shared"
 import "modules/dock"
 import "modules/dim"
+import "modules/launcher"
 
 import QtQuick
 import Quickshell
@@ -14,4 +15,6 @@ ShellRoot {
     Dim {}
 
     Dock {}
+
+    Launcher {}
 }

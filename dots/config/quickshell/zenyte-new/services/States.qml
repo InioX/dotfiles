@@ -10,13 +10,25 @@ import Quickshell.Io
 Singleton {
     id: root
 
+    property string launcherQuery: ""
+    signal launcherMove(int delta)
+    signal launcherActivate
+
+    property bool launcherHitboxHovered: false
+    property bool launcherElementHovered: false
+    property bool launcherPopoutOpened: false
+    property bool launcherKeybindOpened: false
+    property bool launcherHovered: launcherHitboxHovered || launcherElementHovered || launcherPopoutOpened || launcherKeybindOpened
+
     property bool dockEmptyWorkspace: Config.dock.visible.empty_workspace && root.showOnEmptyWorkspace
     property bool dockHitboxHovered: false
     property bool dockElementHovered: false
     property bool dockPopoutOpened: false
-    property bool dockHovered: dockHitboxHovered || dockElementHovered || dockPopoutOpened || dockEmptyWorkspace
+    property bool dockHovered: dockHitboxHovered || dockElementHovered || dockPopoutOpened || dockEmptyWorkspace || launcherHovered
 
-    property bool showDimScreen: dockPopoutOpened
+    property bool showDimScreen: dockPopoutOpened || launcherHovered
+
+    property bool needsExclusiveFocus: launcherHovered
 
     property bool barWasAlreadyShowing: false
     property bool isLauncherOpened: false
@@ -150,20 +162,7 @@ Singleton {
         target: "root"
 
         function toggleLauncher(): void {
-            root.toggleTab(0);
-        }
-
-        function toggleLauncherPosition(): void {
-            Config.bar.bottom = !Config.bar.bottom;
-        }
-
-        function toggleSoundSettings(): void {
-            root.isSoundSettingsOpened = true;
-            root.requestSoundSettingsToggle();
-        }
-
-        function toggleProjectSearch(): void {
-            root.toggleTab(1);
+            root.launcherKeybindOpened = !root.launcherKeybindOpened;
         }
 
         function saveConfig(): void {
