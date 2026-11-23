@@ -13,7 +13,10 @@ Singleton {
     property bool dockEmptyWorkspace: Config.dock.visible.empty_workspace && root.showOnEmptyWorkspace
     property bool dockHitboxHovered: false
     property bool dockElementHovered: false
-    property bool dockHovered: dockHitboxHovered || dockElementHovered || dockEmptyWorkspace
+    property bool dockPopoutOpened: false
+    property bool dockHovered: dockHitboxHovered || dockElementHovered || dockPopoutOpened || dockEmptyWorkspace
+
+    property bool showDimScreen: dockPopoutOpened
 
     property bool barWasAlreadyShowing: false
     property bool isLauncherOpened: false
