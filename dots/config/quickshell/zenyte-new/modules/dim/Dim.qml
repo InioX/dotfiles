@@ -23,7 +23,7 @@ Variants {
         }
 
         exclusionMode: ExclusionMode.Ignore
-        WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.layer: WlrLayer.Overlay
         color: "transparent"
 
         mask: States.showDimScreen ? null : emptyRegion

@@ -18,59 +18,17 @@ Singleton {
     property bool launcherElementHovered: false
     property bool launcherPopoutOpened: false
     property bool launcherKeybindOpened: false
-    property bool launcherHovered: launcherHitboxHovered || launcherElementHovered || launcherPopoutOpened || launcherKeybindOpened
+    property bool launcherOpened: launcherHitboxHovered || launcherElementHovered || launcherPopoutOpened || launcherKeybindOpened
 
     property bool dockEmptyWorkspace: Config.dock.visible.empty_workspace && root.showOnEmptyWorkspace
     property bool dockHitboxHovered: false
     property bool dockElementHovered: false
     property bool dockPopoutOpened: false
-    property bool dockHovered: dockHitboxHovered || dockElementHovered || dockPopoutOpened || dockEmptyWorkspace || launcherHovered
+    property bool dockOpened: dockHitboxHovered || dockElementHovered || dockPopoutOpened || dockEmptyWorkspace || launcherOpened
 
-    property bool showDimScreen: dockPopoutOpened || launcherHovered
+    property bool showDimScreen: dockPopoutOpened || launcherOpened
 
-    property bool needsExclusiveFocus: launcherHovered
-
-    property bool barWasAlreadyShowing: false
-    property bool isLauncherOpened: false
-    property bool isSoundSettingsOpened: false
-    property bool isSettingsOpened: false
-
-    property string launcherTab: {
-        switch (launcherTabIndex) {
-        case 0:
-            return "apps";
-        case 1:
-            return "projects";
-        default:
-            return "apps";
-        }
-    }
-
-    property int launcherTabIndex
-
-    function cycleTabs() {
-        if (launcherTabIndex == 0) {
-            return launcherTabIndex = 1;
-        }
-
-        if (launcherTabIndex == 1) {
-            return launcherTabIndex = 0;
-        }
-
-        launcherTabIndex += 1;
-    }
-
-    function previousTab() {
-        if (launcherTabIndex == 0)
-            return;
-        launcherTabIndex -= 1;
-    }
-
-    function nextTab() {
-        if (launcherTabIndex == 1)
-            return;
-        launcherTabIndex += 1;
-    }
+    property bool needsExclusiveFocus: launcherOpened
 
     property bool isSpecialOpen: false
 
@@ -125,36 +83,6 @@ Singleton {
                     root.isSpecialOpen = false;
                 }
             }
-        }
-    }
-
-    readonly property bool baseBarVisibility: (Config.bar.visible.always && !hasFullscreenWindow) || (Config.bar.visible.overview && root.showInOverview) || (Config.bar.visible.empty_workspace && root.showOnEmptyWorkspace) || Config.bar.visible.on_top
-    property bool forceShowBar: root.isLauncherOpened || root.isSoundSettingsOpened
-    property bool showBar: baseBarVisibility || forceShowBar
-
-    readonly property bool baseDockVisibility: (Config.dock.visible.always && !hasFullscreenWindow) || (Config.dock.visible.overview && root.showInOverview) || (Config.dock.visible.empty_workspace && root.showOnEmptyWorkspace) || Config.dock.visible.on_top
-
-    property bool showDock: baseDockVisibility
-
-    property bool exclusiveFocus: root.isLauncherOpened
-
-    property bool wasLauncherOpened: false
-
-    signal requestLauncherToggle
-    signal requestSoundSettingsToggle
-
-    function toggleTab(tabIndex) {
-        if (!root.isLauncherOpened) {
-            root.isLauncherOpened = true;
-            root.requestLauncherToggle();
-        } else {
-            if (root.launcherTabIndex == tabIndex) {
-                root.requestLauncherToggle();
-            }
-        }
-
-        if (root.launcherTabIndex !== tabIndex) {
-            return root.launcherTabIndex = tabIndex;
         }
     }
 

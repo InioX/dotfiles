@@ -44,19 +44,20 @@ Rectangle {
         id: filtered
         values: {
             const pinTracker = root.pinnedAppIds;
+            let allEntries = [...DesktopEntries.applications.values];
             const q = root.query.trim().toLowerCase();
 
-            if (q === "")
-                return [];
-
-            let allEntries = [...DesktopEntries.applications.values].filter(d => d.name && d.name.toLowerCase().includes(q));
+            if (q !== "") {
+                allEntries = allEntries.filter(d => d.name && d.name.toLowerCase().includes(q));
+            }
 
             allEntries.sort((a, b) => {
-                const aPinned = root.isAppPinned(a.id);
-                const bPinned = root.isAppPinned(b.id);
+                let aPinned = root.isAppPinned(a.id);
+                let bPinned = root.isAppPinned(b.id);
 
-                if (aPinned === bPinned)
+                if (aPinned === bPinned) {
                     return a.name.localeCompare(b.name);
+                }
                 return aPinned ? -1 : 1;
             });
 
@@ -110,7 +111,7 @@ Rectangle {
             width: ListView.view.width - 2
             anchors.horizontalCenter: parent.horizontalCenter
 
-            height: 46
+            height: 50
 
             color: selected ? Colors.md3.surface_container_high : "transparent"
 
@@ -125,15 +126,35 @@ Rectangle {
 
             RowLayout {
                 anchors.fill: parent
-                anchors.leftMargin: 20
-                anchors.rightMargin: 20
+                anchors.leftMargin: 10
+                anchors.rightMargin: 10
 
-                StyledText {
+                StyledAppIcon {
+                    id: icon
+
+                    rounding: Config.style.rounding.small
+                    Layout.alignment: Qt.AlignVCenter
+
+                    focused: modelData.window?.activated ?? false
+                    hovered: rect.selected
+
+                    icon: modelData.icon
+                    wantedSize: 30
+                }
+
+                Column {
                     Layout.fillWidth: true
 
-                    text: rect.modelData.name
+                    StyledText {
+                        text: rect.modelData.name
+                        font.pixelSize: Config.style.font.size.small
+                    }
 
-                    font.pixelSize: Config.style.font.size.small
+                    StyledText {
+                        text: rect.modelData.id
+                        font.pixelSize: Config.style.font.size.small
+                        color: Colors.md3.outline_variant
+                    }
                 }
 
                 Rectangle {

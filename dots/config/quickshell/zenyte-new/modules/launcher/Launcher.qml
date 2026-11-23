@@ -38,8 +38,8 @@ Variants {
         Connections {
             target: States
 
-            function onLauncherHoveredChanged() {
-                if (States.launcherHovered) {
+            function onLauncherOpenedChanged() {
+                if (States.launcherOpened) {
                     hideTimer.stop();
                     win.open = true;
                 } else {
@@ -59,7 +59,7 @@ Variants {
 
         exclusionMode: ExclusionMode.Ignore
         color: "transparent"
-        WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.layer: WlrLayer.Overlay
 
         // mask: Region {
         //     item: hitbox

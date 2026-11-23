@@ -26,8 +26,8 @@ Variants {
         Connections {
             target: States
 
-            function onDockHoveredChanged() {
-                if (States.dockHovered) {
+            function onDockOpenedChanged() {
+                if (States.dockOpened) {
                     hideTimer.stop();
                     win.open = true;
                 } else {
@@ -47,7 +47,7 @@ Variants {
 
         exclusionMode: ExclusionMode.Ignore
         color: "transparent"
-        WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.layer: WlrLayer.Overlay
 
         mask: Region {
             item: hitbox
@@ -69,7 +69,7 @@ Variants {
             }
 
             width: win.targetWidth
-            height: win.open ? Config.bar.height + Config.bar.margin.top_bottom : Config.bar.trigger_size
+            height: win.open ? Config.bar.height + Config.bar.margin.top_bottom : (States.hasFullscreenWindow ? 0 : Config.bar.trigger_size)
 
             HoverHandler {
                 onHoveredChanged: States.dockHitboxHovered = hovered
