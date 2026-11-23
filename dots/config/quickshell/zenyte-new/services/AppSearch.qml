@@ -22,7 +22,8 @@ Singleton {
             "popout_kitty": "kitty",
             "steam_proton": "Genshin",
             "WEBRTC VoiceEngine": "discord",
-            "GenshinImpact.exe": "an-anime-game-launcher"
+            "GenshinImpact.exe": "an-anime-game-launcher",
+            "War Thunder (Vulkan, 64bit)": "War Thunder"
         })
     property var regexSubstitutions: [
         {

@@ -35,14 +35,6 @@
             "%path"
         ],
         "pinned_apps": [
-            "vesktop",
-            "zen-beta",
-            "Overwatch",
-            "Genshin",
-            "War Thunder",
-            "Dead by Daylight",
-            "Marvel Rivals",
-            "space.bigrat.mocktail"
         ]
     },
     "style": {
@@ -91,7 +83,7 @@
             "widget": 20
         },
         "rounding": {
-            "small": 16
+            "small": 10
         },
         "transparency": {
             "blur_enabled": {

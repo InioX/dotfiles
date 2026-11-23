@@ -43,6 +43,11 @@ Rectangle {
                 input.text = "";
             }
         }
+
+        function onLauncherSetText(text) {
+            input.text = text;
+            input.cursorPosition = text.length;
+        }
     }
 
     TextField {
@@ -67,12 +72,18 @@ Rectangle {
 
         Keys.onDownPressed: States.launcherMove(1)
         Keys.onUpPressed: States.launcherMove(-1)
-        Keys.onTabPressed: States.launcherMove(1)
         Keys.onBacktabPressed: States.launcherMove(-1)
 
-        Keys.onReturnPressed: root.submit()
-        Keys.onEnterPressed: root.submit()
-        Keys.onEscapePressed: root.close()
+        Keys.onTabPressed: {
+            if (States.launcherQuery.replace(/^\s+/, "").startsWith("/"))
+                States.launcherComplete();
+            else
+                States.launcherMove(1);
+        }
+
+        Keys.onReturnPressed: States.launcherActivate()
+        Keys.onEnterPressed: States.launcherActivate()
+        Keys.onEscapePressed: States.launcherKeybindOpened = false
 
         Text {
             anchors.fill: parent

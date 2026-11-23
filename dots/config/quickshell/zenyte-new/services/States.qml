@@ -13,6 +13,8 @@ Singleton {
     property string launcherQuery: ""
     signal launcherMove(int delta)
     signal launcherActivate
+    signal launcherComplete
+    signal launcherSetText(string text)
 
     property bool launcherHitboxHovered: false
     property bool launcherElementHovered: false

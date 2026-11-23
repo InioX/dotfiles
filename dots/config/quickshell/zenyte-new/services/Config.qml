@@ -66,7 +66,7 @@ Singleton {
         }
 
         property JsonObject icons: JsonObject {
-            property int size: 48
+            property int size: 40
             property bool colorize: true
         }
     }

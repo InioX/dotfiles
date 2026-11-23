@@ -28,6 +28,10 @@ Singleton {
                 appId = "anime-game-launcher";
             }
 
+            if (title === "War Thunder (Vulkan, 64bit)") {
+                appId = "War Thunder";
+            }
+
             icon = AppSearch.guessIcon(appId);
 
             let entry = DesktopEntries.byId(appId) || DesktopEntries.heuristicLookup(appId);
