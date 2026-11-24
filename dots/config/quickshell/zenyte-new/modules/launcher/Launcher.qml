@@ -131,12 +131,12 @@ Variants {
 
                     Search {
                         Layout.alignment: Qt.AlignVCenter
-                        Layout.preferredHeight: Config.dock.icons.size + 6
+                        Layout.preferredHeight: 44
                     }
 
                     VoiceButton {
                         Layout.alignment: Qt.AlignVCenter
-                        Layout.preferredHeight: Config.dock.icons.size + 6
+                        Layout.preferredHeight: 44
                     }
                 }
 

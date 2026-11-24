@@ -42,7 +42,8 @@
             "War Thunder",
             "Dead by Daylight",
             "Marvel Rivals",
-            "space.bigrat.mocktail"
+            "space.bigrat.mocktail",
+            "org.kde.dolphin"
         ]
     },
     "style": {
@@ -91,7 +92,7 @@
             "widget": 20
         },
         "rounding": {
-            "small": 10
+            "small": 20
         },
         "transparency": {
             "blur_enabled": {
