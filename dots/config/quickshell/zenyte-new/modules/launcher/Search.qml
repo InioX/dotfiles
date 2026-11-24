@@ -73,6 +73,7 @@ Rectangle {
         Keys.onDownPressed: States.launcherMove(1)
         Keys.onUpPressed: States.launcherMove(-1)
         Keys.onBacktabPressed: States.launcherMove(-1)
+        Keys.onEscapePressed: States.launcherKeybindOpened = false
 
         Keys.onTabPressed: {
             if (States.launcherQuery.replace(/^\s+/, "").startsWith("/"))
@@ -81,9 +82,19 @@ Rectangle {
                 States.launcherMove(1);
         }
 
-        Keys.onReturnPressed: States.launcherActivate()
-        Keys.onEnterPressed: States.launcherActivate()
-        Keys.onEscapePressed: States.launcherKeybindOpened = false
+        Keys.onReturnPressed: event => {
+            if (event.modifiers & Qt.ControlModifier)
+                States.launcherTogglePin();
+            else
+                States.launcherActivate();
+        }
+
+        Keys.onEnterPressed: event => {
+            if (event.modifiers & Qt.ControlModifier)
+                States.launcherTogglePin();
+            else
+                States.launcherActivate();
+        }
 
         Text {
             anchors.fill: parent

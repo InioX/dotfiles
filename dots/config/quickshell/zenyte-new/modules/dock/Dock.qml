@@ -145,7 +145,13 @@ Variants {
                     Layout.bottomMargin: 13
                 }
 
-                SysTray {
+                QuickSettings {
+                    Layout.alignment: Qt.AlignVCenter
+                    Layout.preferredHeight: Config.dock.icons.size + 6
+                    Layout.bottomMargin: 13
+                }
+
+                Tray {
                     Layout.alignment: Qt.AlignVCenter
                     Layout.preferredHeight: Config.dock.icons.size + 6
                     Layout.bottomMargin: 13

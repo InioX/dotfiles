@@ -8,7 +8,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Widgets
 
-Rectangle {
+ClippingRectangle {
     id: root
 
     readonly property var commands: [
@@ -103,7 +103,7 @@ Rectangle {
     border.color: Colors.md3.outline_variant
     radius: Config.style.rounding.small
 
-    property real shownHeight: hasResults ? Math.min(list.contentHeight, maxHeight) : 0
+    property real shownHeight: hasResults ? Math.min(list.contentHeight + root.border.width * 2, maxHeight) : 0
 
     Behavior on shownHeight {
         StyledSpringAnimation {}
@@ -307,12 +307,30 @@ Rectangle {
                 root.scanWallpapers();
             root.inWallpaperMode = nowIn;
         }
+
+        function onLauncherTogglePin() {
+            const item = filtered.values[list.currentIndex];
+
+            if (!item || item.kind !== "app")
+                return;
+
+            root.togglePin(item.id);
+
+            Qt.callLater(() => {
+                const i = filtered.values.findIndex(v => v.id === item.id);
+                if (i >= 0) {
+                    list.currentIndex = i;
+                    list.positionViewAtIndex(i, ListView.Contain);
+                }
+            });
+        }
     }
 
     ListView {
         id: list
 
         anchors.fill: parent
+        anchors.margins: root.border.width
 
         clip: true
         spacing: 0
@@ -327,19 +345,12 @@ Rectangle {
             required property int index
 
             readonly property bool selected: ListView.isCurrentItem
-            readonly property bool isFirst: index === 0
-            readonly property bool isLast: index === ListView.view.count - 1
 
-            width: ListView.view.width - 2
+            width: ListView.view.width
 
             height: modelData.kind === "wallpaper" ? 72 : 50
 
             color: selected ? Colors.md3.surface_container_high : "transparent"
-
-            topLeftRadius: isFirst ? Config.style.rounding.small : 0
-            topRightRadius: isFirst ? Config.style.rounding.small : 0
-            bottomLeftRadius: isLast ? Config.style.rounding.small : 0
-            bottomRightRadius: isLast ? Config.style.rounding.small : 0
 
             Behavior on y {
                 enabled: rect.modelData.kind !== "wallpaper"

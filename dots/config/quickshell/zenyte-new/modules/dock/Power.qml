@@ -80,7 +80,7 @@ Rectangle {
         anchors.centerIn: parent
 
         text: "󰐥"
-        font.pixelSize: Config.style.font.size.icon
+        font.pixelSize: Config.style.font.size.icon_medium
         color: Colors.md3.secondary
     }
 }

@@ -15,6 +15,7 @@ Singleton {
     signal launcherActivate
     signal launcherComplete
     signal launcherSetText(string text)
+    signal launcherTogglePin
 
     property bool launcherHitboxHovered: false
     property bool launcherElementHovered: false
