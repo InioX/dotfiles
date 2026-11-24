@@ -1,7 +1,7 @@
 local mainMod = "SUPER"
 
 local terminal = "ghostty"
-local fileManager = "nautilus"
+local fileManager = "dolphin"
 
 hl.bind(mainMod .. " + SHIFT + R", function()
 	local hlWindow = hl.get_window("initialtitle:Discord Popout")

@@ -1,0 +1,22 @@
+[ContentDisplay]
+DirectorySizeMode=ContentSize
+
+[General]
+Version=202
+ViewPropsTimestamp=2026,2,11,14,51,35.394
+
+[IconsMode]
+PreviewSize=80
+
+[KFileDialog Settings]
+Places Icons Auto-resize=false
+Places Icons Static Size=22
+
+[MainWindow]
+MenuBar=Disabled
+
+[PreviewSettings]
+Plugins=ebookthumbnail,jpegthumbnail,opendocumentthumbnail,appimagethumbnail,windowsexethumbnail,svgthumbnail,cursorthumbnail,directorythumbnail,audiothumbnail,kraorathumbnail,comicbookthumbnail,imagethumbnail,windowsimagethumbnail,exrthumbnail,djvuthumbnail
+
+[UiSettings]
+ColorScheme=Matugen

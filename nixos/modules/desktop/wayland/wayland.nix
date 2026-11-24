@@ -81,8 +81,8 @@ in {
       rofi = enabled;
       gtk = enabled;
       dunst = enabled;
-      # dolphin = enabled;
-      nautilus = enabled;
+      dolphin = enabled;
+      # nautilus = enabled;
       ags = disabled;
       qt = enabled;
       quickshell = enabled;

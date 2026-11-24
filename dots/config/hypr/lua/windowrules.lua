@@ -103,10 +103,11 @@ hl.window_rule({
 
 hl.window_rule({
 	match = {
-		class = "^(org.gnome.Nautilus|nautilus)$",
+		class = "^(org.kde.dolphin)$",
 	},
 	float = true,
 	center = true,
+	size = { 1000, 700 },
 })
 
 hl.window_rule({

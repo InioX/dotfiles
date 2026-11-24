@@ -17,5 +17,13 @@ in {
     environment.systemPackages = with pkgs; [
       kdePackages.dolphin
     ];
+
+    zenyte.home.configFile = {
+      "dolphinrc" = "dolphinrc";
+    };
+
+    zenyte.home.dataFile = {
+      "user-places.xbel" = "share/user-places.xbel";
+    };
   };
 }
