@@ -80,7 +80,7 @@ in {
       alacritty = disabled;
       rofi = enabled;
       gtk = enabled;
-      dunst = enabled;
+      dunst = disabled;
       dolphin = enabled;
       # nautilus = enabled;
       ags = disabled;

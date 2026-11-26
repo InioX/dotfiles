@@ -26,6 +26,8 @@ in {
       zenyte.yet-another-monochrome-icon-set
       # System monitor
       inputs.hermes.packages.${pkgs.stdenv.hostPlatform.system}.default
+      # Notifications
+      libnotify
     ];
 
     zenyte.home.configFile = {

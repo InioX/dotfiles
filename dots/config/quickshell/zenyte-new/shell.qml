@@ -5,6 +5,7 @@ import "modules/shared"
 import "modules/dock"
 import "modules/dim"
 import "modules/launcher"
+import "modules/notifications"
 
 import QtQuick
 import Quickshell
@@ -19,4 +20,6 @@ ShellRoot {
     Dock {}
 
     Launcher {}
+
+    NotificationPopouts {}
 }

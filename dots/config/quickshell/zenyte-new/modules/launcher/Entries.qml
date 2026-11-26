@@ -95,7 +95,7 @@ ClippingRectangle {
     property var pinnedAppIds: Config.launcher.pinned_apps
     readonly property string query: States.launcherQuery
 
-    readonly property int maxHeight: 400
+    readonly property int maxHeight: 404
     readonly property bool hasResults: list.count > 0
 
     color: Colors.md3.surface_container
@@ -160,7 +160,7 @@ ClippingRectangle {
                 name: file.replace(/\.[^.]+$/, ""),
                 sub: f.rel,
                 thumb: "file://" + encodeURI(root.thumbDir + "/" + f.hash + ".jpg"),
-                apply: () => Quickshell.execDetached(["matugen", "image", f.path, "--type", "scheme-smart", "--mode", "dark", "--prefer", "saturation"])
+                apply: () => Quickshell.execDetached(["matugen", "image", f.path, "--type", "scheme-smart", "--mode", "dark", "--prefer", "lightness"])
             });
         }
         return out;
