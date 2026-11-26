@@ -186,8 +186,8 @@ in {
 
             Bookmarks = [
               {
-                Title = "Cinecat";
-                URL = "https://beta.cinecat.eu/";
+                Title = "Vivarium";
+                URL = "https://vivarium.st/";
                 Placement = "toolbar";
               }
               {
