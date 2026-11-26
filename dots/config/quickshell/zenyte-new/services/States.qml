@@ -27,7 +27,8 @@ Singleton {
     property bool dockHitboxHovered: false
     property bool dockElementHovered: false
     property bool dockPopoutOpened: false
-    property bool dockOpened: dockHitboxHovered || dockElementHovered || dockPopoutOpened || dockEmptyWorkspace || launcherOpened
+    property bool dockMenuOpened: false
+    property bool dockOpened: dockHitboxHovered || dockElementHovered || dockPopoutOpened || dockEmptyWorkspace || launcherOpened || dockMenuOpened
 
     property bool showDimScreen: launcherOpened
 

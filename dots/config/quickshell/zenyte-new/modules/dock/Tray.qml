@@ -32,23 +32,34 @@ Rectangle {
 
                 width: 22
                 height: 22
+                hoverEnabled: true
                 acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
                 cursorShape: Qt.PointingHandCursor
 
-                onContainsMouseChanged: {
-                    States.dockElementHovered = containsMouse;
-                }
+                onContainsMouseChanged: States.dockElementHovered = containsMouse
 
                 onClicked: mouse => {
-                    if (mouse.button === Qt.LeftButton && !modelData.onlyMenu)
-                        modelData.activate();
-                    else if (mouse.button === Qt.MiddleButton)
-                        modelData.secondaryActivate();
-                    else if (modelData.hasMenu) {
-                        const p = item.mapToItem(null, 0, item.height);
-                        modelData.display(QsWindow.window, p.x, p.y);
-                        States.dockPopoutOpened = !States.dockPopoutOpened;
-                    }
+                    const t = item.modelData;
+
+                    if (mouse.button === Qt.MiddleButton)
+                        t.secondaryActivate();
+                    else if (mouse.button === Qt.RightButton || t.onlyMenu) {
+                        if (t.hasMenu)
+                            menuAnchor.open();
+                    } else
+                        t.activate();
+                }
+
+                QsMenuAnchor {
+                    id: menuAnchor
+
+                    menu: item.modelData.menu
+
+                    anchor.item: item
+                    anchor.edges: Config.bar.bottom ? Edges.Top : Edges.Bottom
+                    anchor.gravity: Config.bar.bottom ? Edges.Top : Edges.Bottom
+
+                    onVisibleChanged: States.dockMenuOpened = visible
                 }
 
                 IconImage {
