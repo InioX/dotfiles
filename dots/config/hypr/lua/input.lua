@@ -1,6 +1,7 @@
 hl.config({
 	input = {
-		kb_layout = "us,ru(phonetic_winkeys),cz",
+		kb_layout = "us,ru(phonetic_winkeys)",
+		-- kb_layout = "us,ru(phonetic_winkeys),cz",
 		kb_variant = "",
 		kb_options = "grp:win_space_toggle",
 		kb_model = "",
