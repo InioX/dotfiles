@@ -9,7 +9,7 @@ import Quickshell
 Rectangle {
     id: root
 
-    color: hover.hovered ? Colors.md3.surface_container_high : Colors.md3.surface_container
+    color: hover.hovered ? Colors.md3.surface_container : Colors.md3.surface
     border.width: 1
     border.color: Colors.md3.outline_variant
     radius: Config.style.rounding.small

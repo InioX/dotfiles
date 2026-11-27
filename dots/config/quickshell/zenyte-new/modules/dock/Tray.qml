@@ -1,5 +1,6 @@
 import qs.services
 import qs.modules.shared
+import qs.modules.dock
 
 import QtQuick
 import Quickshell
@@ -45,21 +46,15 @@ Rectangle {
                         t.secondaryActivate();
                     else if (mouse.button === Qt.RightButton || t.onlyMenu) {
                         if (t.hasMenu)
-                            menuAnchor.open();
+                            trayMenu.visible = !trayMenu.visible;
                     } else
                         t.activate();
                 }
 
-                QsMenuAnchor {
-                    id: menuAnchor
-
+                TrayMenu {
+                    id: trayMenu
                     menu: item.modelData.menu
-
-                    anchor.item: item
-                    anchor.edges: Config.bar.bottom ? Edges.Top : Edges.Bottom
-                    anchor.gravity: Config.bar.bottom ? Edges.Top : Edges.Bottom
-
-                    onVisibleChanged: States.dockMenuOpened = visible
+                    target: item
                 }
 
                 IconImage {

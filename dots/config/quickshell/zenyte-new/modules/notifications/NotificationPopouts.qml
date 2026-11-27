@@ -20,7 +20,7 @@ Scope {
         implicitWidth: 380
         implicitHeight: column.implicitHeight + 24
 
-        visible: column.children.length > 0 && !Notifications.dnd
+        visible: column.children.length > 0 && !Notifs.dnd
         exclusionMode: ExclusionMode.Ignore
         color: "transparent"
         WlrLayershell.layer: WlrLayer.Overlay

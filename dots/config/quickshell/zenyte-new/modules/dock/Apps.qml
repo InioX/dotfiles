@@ -52,7 +52,7 @@ RowLayout {
                     rounding: Config.style.rounding.small
 
                     focused: modelData.window?.activated ?? false
-                    hovered: iconHover.hovered
+                    // hovered: iconHover.hovered
 
                     icon: modelData.icon
                     wantedSize: actualSize

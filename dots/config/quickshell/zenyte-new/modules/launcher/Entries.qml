@@ -98,7 +98,7 @@ ClippingRectangle {
     readonly property int maxHeight: 404
     readonly property bool hasResults: list.count > 0
 
-    color: Colors.md3.surface_container
+    color: Colors.md3.surface
     border.width: 1
     border.color: Colors.md3.outline_variant
     radius: Config.style.rounding.small
@@ -350,7 +350,7 @@ ClippingRectangle {
 
             height: modelData.kind === "wallpaper" ? 72 : 50
 
-            color: selected ? Colors.md3.surface_container_high : "transparent"
+            color: selected ? Colors.md3.surface_container : "transparent"
 
             Behavior on y {
                 enabled: rect.modelData.kind !== "wallpaper"
@@ -405,7 +405,7 @@ ClippingRectangle {
                     Layout.preferredHeight: 54
 
                     radius: Config.style.rounding.small
-                    color: Colors.md3.surface_container_high
+                    color: Colors.md3.surface_container
 
                     Image {
                         anchors.fill: parent
@@ -454,7 +454,7 @@ ClippingRectangle {
                     visible: rect.modelData.kind === "app"
                     property bool isPinned: root.isAppPinned(rect.modelData.id)
 
-                    color: isPinned ? Colors.md3.primary : Colors.md3.surface_container_high
+                    color: isPinned ? Colors.md3.primary : Colors.md3.surface_container
                     border.color: isPinned ? Colors.md3.primary : Colors.md3.outline_variant
                     border.width: 1
 

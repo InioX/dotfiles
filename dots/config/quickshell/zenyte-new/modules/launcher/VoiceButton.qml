@@ -9,7 +9,7 @@ import Quickshell
 Rectangle {
     id: voiceButton
 
-    color: voiceHover.containsMouse ? Colors.md3.surface_container_high : Colors.md3.surface_container
+    color: voiceHover.containsMouse ? Colors.md3.surface_container : Colors.md3.surface
     border.width: 1
     border.color: Colors.md3.outline_variant
     radius: Config.style.rounding.small
@@ -35,6 +35,5 @@ Rectangle {
 
         text: "󰍬"
         font.pixelSize: Config.style.font.size.icon_medium
-        color: Colors.md3.secondary
     }
 }
