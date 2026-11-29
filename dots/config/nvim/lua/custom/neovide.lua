@@ -8,6 +8,6 @@ do
     vim.keymap.set('v', '<D-c>', copy, { silent = true, desc = 'Copy' })
     vim.keymap.set({ 'n', 'i', 'v', 'c', 't' }, '<D-v>', paste, { silent = true, desc = 'Paste' })
 
-    vim.o.guifont = 'Terminess Nerd Font:h16'
+    vim.o.guifont = 'Iosevka NFM:h16'
   end
 end

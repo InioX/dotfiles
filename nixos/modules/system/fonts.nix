@@ -48,9 +48,7 @@ in {
       fontDir.enable = true;
       packages = with pkgs; [
         nerd-fonts.iosevka
-        nerd-fonts.lekton
-
-        nerd-fonts.terminess-ttf
+        nerd-fonts.fira-code
 
         terminus_font_ttf
         material-design-icons
