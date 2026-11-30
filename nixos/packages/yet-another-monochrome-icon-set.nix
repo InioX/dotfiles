@@ -9,7 +9,7 @@ stdenv.mkDerivation {
 
   src = fetchzip {
     url = "https://bitbucket.org/dirn-typo/yet-another-monochrome-icon-set/get/main.zip";
-    sha256 = "sha256-pRXAFcMTXxQLqlsV5b+9HHgit5c6AmruyN+MY21CeWA=";
+    sha256 = "sha256-p2vZG9craWmXC8peJyHX4uu647fzqTPU1iYEvk15Slc=";
   };
 
   installPhase = ''
