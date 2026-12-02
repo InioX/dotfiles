@@ -49,6 +49,7 @@ in {
       packages = with pkgs; [
         nerd-fonts.iosevka
         nerd-fonts.fira-code
+        nerd-fonts.jetbrains-mono
 
         terminus_font_ttf
         material-design-icons

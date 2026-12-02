@@ -4,9 +4,9 @@ custom-shader = shaders/cursor_warp.glsl
 custom-shader = shaders/ripple_rectangle_cursor.glsl
 custom-shader-animation = always
 
-font-family="FiraCode Nerd Font"
+font-family="JetBrainsMono Nerd Font"
 
-font-size=15
+font-size=14
 
 gtk-tabs-location = hidden
 
