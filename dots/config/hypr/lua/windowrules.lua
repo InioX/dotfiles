@@ -59,7 +59,7 @@ hl.window_rule({
 	match = {
 		initial_title = "Discord Popout",
 	},
-	opacity = 0.85,
+	opacity = 1,
 	-- keep_aspect_ratio = true,
 	-- size = { 420,263 },
 	-- size = { 100, 200 },
