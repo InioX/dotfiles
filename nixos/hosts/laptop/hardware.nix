@@ -34,11 +34,6 @@
   };
 
   boot.extraModprobeConfig = ''
-    # NVIDIA driver tweaks
-    options nvidia NVreg_UsePageAttributeTable=1
-                  NVreg_InitializeSystemMemoryAllocations=0
-                  NVreg_DynamicPowerManagement=0x02
-
     # Force AMDGPU on Southern Islands (GCN 1.0) and Sea Islands (GCN 2.0)
     options amdgpu si_support=1 cik_support=1
     options radeon si_support=0 cik_support=0
@@ -51,10 +46,6 @@
     # Disable power save for snd_hda_intel
     options snd_hda_intel power_save=0 power_save_controller=N
   '';
-
-  systemd.services.nvidia-suspend.enable = true;
-  systemd.services.nvidia-resume.enable = true;
-  systemd.services.nvidia-hibernate.enable = true;
 
   hardware.nvidia = {
     modesetting.enable = true;
@@ -134,9 +125,9 @@
       "ntsync"
       "preempt=full"
       "nvidia.NVreg_PreserveVideoMemoryAllocations=1"
-      "nvidia.NVreg_EnableS0ixPowerManagement=1"
       "nvidia_drm.modeset=1"
       "nvidia_drm.fbdev=1"
+      "pcie_aspm=off"
     ];
 
     plymouth = {
@@ -194,14 +185,14 @@
     ];
   };
 
-#  fileSystems."/mnt/windows" = {
-#    device = "/dev/disk/by-uuid/781455E81455A9C0";
-#    fsType = "ntfs-3g";
- #   options = [
- #     "rw"
- #     "uid=1000"
- #   ];
- # };
+  #  fileSystems."/mnt/windows" = {
+  #    device = "/dev/disk/by-uuid/781455E81455A9C0";
+  #    fsType = "ntfs-3g";
+  #   options = [
+  #     "rw"
+  #     "uid=1000"
+  #   ];
+  # };
 
   swapDevices = [];
 
