@@ -27,12 +27,13 @@ in {
         pkgs.xdg-desktop-portal-gnome
         pkgs.xdg-desktop-portal-wlr
         pkgs.xdg-desktop-portal-hyprland
+        pkgs.kdePackages.xdg-desktop-portal-kde
       ];
       config = {
-        hyprland.default = [
-          "hyprland"
-          "gtk"
-        ];
+        hyprland = {
+          default = ["hyprland" "gtk"];
+          "org.freedesktop.impl.portal.FileChooser" = ["kde"];
+        };
 
         niri = {
           default = ["gnome" "gtk"];
@@ -67,6 +68,8 @@ in {
 
       playerctl
       brightnessctl
+
+      feh
     ];
 
     zenyte.apps = {
