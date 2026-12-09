@@ -185,7 +185,7 @@
  <separator>
   <info>
    <metadata owner="http://www.kde.org">
-    <UDI>/org/freedesktop/UDisks2/block_devices/nvme1n1p5</UDI>
+    <UDI>/org/freedesktop/UDisks2/block_devices/nvme0n1p5</UDI>
     <isSystemItem>true</isSystemItem>
     <uuid>0178df82-bedf-46f7-844a-15eee20d014c</uuid>
    </metadata>
@@ -194,7 +194,7 @@
  <separator>
   <info>
    <metadata owner="http://www.kde.org">
-    <UDI>/org/freedesktop/UDisks2/block_devices/nvme0n1p3</UDI>
+    <UDI>/org/freedesktop/UDisks2/block_devices/nvme1n1p3</UDI>
     <isSystemItem>true</isSystemItem>
     <uuid>de781dca781da1f7</uuid>
    </metadata>
@@ -212,7 +212,7 @@
  <separator>
   <info>
    <metadata owner="http://www.kde.org">
-    <UDI>/org/freedesktop/UDisks2/block_devices/nvme1n1p3</UDI>
+    <UDI>/org/freedesktop/UDisks2/block_devices/nvme0n1p3</UDI>
     <isSystemItem>true</isSystemItem>
     <uuid>859c1f67-54a8-4170-9c4c-fa0b89dc4cc0</uuid>
    </metadata>
@@ -227,4 +227,15 @@
    </metadata>
   </info>
  </separator>
+ <bookmark href="kdeconnect://a8d31b21a06344fb8104125bed075f32/">
+  <title>Redmi Note 14 5G</title>
+  <info>
+   <metadata owner="http://freedesktop.org">
+    <bookmark:icon name="kdeconnect"/>
+   </metadata>
+   <metadata owner="http://www.kde.org">
+    <ID>1796307816/1</ID>
+   </metadata>
+  </info>
+ </bookmark>
 </xbel>
