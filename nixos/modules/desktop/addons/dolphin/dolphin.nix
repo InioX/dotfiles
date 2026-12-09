@@ -16,6 +16,8 @@ in {
   config = mkIf cfg.enable {
     environment.systemPackages = with pkgs; [
       kdePackages.dolphin
+      kdePackages.ark
+      unzip
     ];
 
     zenyte.home.configFile = {
