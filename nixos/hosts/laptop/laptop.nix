@@ -74,7 +74,7 @@ with lib.zenyte; {
     # };
     # thermald.enable = true;
     flatpak = enabled;
-    # jellyfin = enabled;
+    jellyfin = enabled;
   };
 
   zenyte.desktop = {

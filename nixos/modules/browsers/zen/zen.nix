@@ -186,6 +186,11 @@ in {
 
             Bookmarks = [
               {
+                Title = "Jellyfin";
+                URL = "http://localhost:8096/web/#/home";
+                Placement = "toolbar";
+              }
+              {
                 Title = "Vivarium";
                 URL = "https://vivarium.st/";
                 Placement = "toolbar";
