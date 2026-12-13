@@ -11,3 +11,4 @@ user_pref("gfx.x11-egl.force-enabled", true);
 user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
 
 user_pref("zen.window-sync.enabled", false);
+user_pref("browser.download.lastDir.savePerSite", false);
