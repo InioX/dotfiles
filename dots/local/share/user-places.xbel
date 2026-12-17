@@ -227,6 +227,17 @@
    </metadata>
   </info>
  </separator>
+ <bookmark href="file:///mnt/games/jellyfin">
+  <title>jellyfin</title>
+  <info>
+   <metadata owner="http://freedesktop.org">
+    <bookmark:icon name="inode-directory"/>
+   </metadata>
+   <metadata owner="http://www.kde.org">
+    <ID>1797500635/0</ID>
+   </metadata>
+  </info>
+ </bookmark>
  <bookmark href="kdeconnect://a8d31b21a06344fb8104125bed075f32/">
   <title>Redmi Note 14 5G</title>
   <info>
@@ -234,7 +245,7 @@
     <bookmark:icon name="kdeconnect"/>
    </metadata>
    <metadata owner="http://www.kde.org">
-    <ID>1797184536/1</ID>
+    <ID>1797518522/2</ID>
    </metadata>
   </info>
  </bookmark>

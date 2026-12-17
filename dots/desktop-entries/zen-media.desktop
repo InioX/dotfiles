@@ -1,0 +1,11 @@
+[Desktop Entry]
+Categories=Network;WebBrowser;
+Exec=zen-beta -P media --no-remote --name zen-media %U
+GenericName=Web Browser
+Icon=zen-browser
+Name=Zen Browser (Media)
+StartupNotify=true
+StartupWMClass=zen-media
+Terminal=false
+Type=Application
+Version=1.5

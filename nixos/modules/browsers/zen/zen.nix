@@ -43,6 +43,11 @@ in {
       enable = true;
       setAsDefaultBrowser = true;
 
+      profiles.media = {
+        id = 1;
+        name = "media";
+      };
+
       profiles.ini = {
         id = 0;
         name = "ini";
@@ -269,6 +274,11 @@ in {
     zenyte.home.configFile = {
       "zen/ini/chrome/" = "zen/chrome/";
       "zen/ini/user.js" = "zen/user.js";
+      "zen/media/user.js" = "zen/user.js";
+    };
+
+    zenyte.home.desktopEntryFile = {
+      "zen-media.desktop" = "zen-media.desktop";
     };
 
     zenyte.matugen.template = {
