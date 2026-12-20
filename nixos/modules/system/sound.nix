@@ -6,7 +6,8 @@
   ...
 }:
 with lib;
-with lib.zenyte; let
+with lib.zenyte;
+let
   cfg = config.zenyte.system.sound;
 in {
   options.zenyte.system.sound = {
@@ -156,13 +157,13 @@ in {
       ];
     };
 
-    zenyte.home.dataFile = {
-      "easyeffects/" = "/share/easyeffects/";
-    };
-
-    zenyte.home.configFile = {
-      "easyeffects/" = "easyeffects/";
-      "easyeffectsrc" = "easyeffectsrc";
-    };
+    # zenyte.home.dataFile = {
+    #   "easyeffects/" = "/share/easyeffects/";
+    # };
+    #
+    # zenyte.home.configFile = {
+    #   "easyeffects/" = "easyeffects/";
+    #   "easyeffectsrc" = "easyeffectsrc";
+    # };
   };
 }

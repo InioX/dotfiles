@@ -19,6 +19,7 @@ with lib.zenyte; {
     pavucontrol
     mpv
     ffmpeg
+    remmina
   ];
 
   zenyte.home.extraOptions.programs.obs-studio.enable = true;
@@ -54,8 +55,13 @@ with lib.zenyte; {
     };
   };
 
-  zenyte.system.locale.timeZone = "Europe/Prague";
-  zenyte.system.defaultShell = pkgs.fish;
+  zenyte.system = {
+    android-tools = true;
+    defaultShell = pkgs.fish;
+
+    fonts.nerd-fonts = true;
+    locale.timeZone = "Europe/Prague";
+  };
 
   zenyte.cli.git = {
     email = "justimnix@gmail.com";

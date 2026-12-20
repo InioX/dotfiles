@@ -128,6 +128,9 @@
       "nvidia_drm.modeset=1"
       "nvidia_drm.fbdev=1"
       "pcie_aspm=off"
+      "rtw89_pci.disable_aspm_l1=Y"
+      "rtw89_pci.disable_aspm_l1ss=Y"
+      "rtw89_core.disable_ps_mode=Y"
     ];
 
     plymouth = {

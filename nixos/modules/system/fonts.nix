@@ -6,7 +6,8 @@
   ...
 }:
 with lib;
-with lib.zenyte; let
+with lib.zenyte;
+let
   cfg = config.zenyte.system.fonts;
 
   # Until https://github.com/NixOS/nixpkgs/pull/471699/ gets merged
@@ -40,29 +41,33 @@ with lib.zenyte; let
   });
 in {
   options.zenyte.system.fonts = {
+    enable = mkBoolOpt true "Whether to enable management of fonts.";
     nerd-fonts = mkBoolOpt false "Whether to enable nerd-fonts.";
   };
 
-  config = {
+  config = mkIf cfg.enable {
     fonts = {
       fontDir.enable = true;
-      packages = with pkgs; [
-        nerd-fonts.iosevka
-        nerd-fonts.fira-code
-        nerd-fonts.jetbrains-mono
+      packages = with pkgs;
+        [
+          terminus_font_ttf
+          cozette
 
-        terminus_font_ttf
-        material-design-icons
-        material-symbols
-        cozette
+          google-sans-flex
 
-        google-sans-flex
+          dejavu_fonts
+          noto-fonts
+          noto-fonts-cjk-sans
+          noto-fonts-color-emoji
+        ]
+        ++ optionals cfg.nerd-fonts [
+          nerd-fonts.iosevka
+          nerd-fonts.fira-code
+          nerd-fonts.jetbrains-mono
 
-        dejavu_fonts
-        noto-fonts
-        noto-fonts-cjk-sans
-        noto-fonts-color-emoji
-      ];
+          material-design-icons
+          material-symbols
+        ];
     };
   };
 }

@@ -7,7 +7,8 @@
   ...
 }:
 with lib;
-with lib.zenyte; let
+with lib.zenyte;
+let
   cfg = config.zenyte.system;
 
   rebuild = pkgs.writeShellScriptBin "rebuild" ''
@@ -29,6 +30,8 @@ in {
         pkgs.fish
       ])
       pkgs.bash "Which shell to set the default as.";
+    matugen = mkBoolOpt true "Installs matugen";
+    android-tools = mkBoolOpt false "Installs adb";
   };
 
   config = {
@@ -60,26 +63,28 @@ in {
     services.gnome.gnome-keyring.enable = true;
 
     environment = {
-      systemPackages = with pkgs; [
-        # For more information when doing nixos-rebuild
-        choose
-        nix-output-monitor
-        rebuild
+      systemPackages = with pkgs;
+        [
+          # For more information when doing nixos-rebuild
+          choose
+          nix-output-monitor
+          rebuild
 
-        vim
-        wget
-        git
-        htop
-        resources
-        usbutils
-        yazi
-
-        inputs.matugen.packages.${stdenv.hostPlatform.system}.default
-
-        # Adb
-        android-tools
-        scrcpy
-      ];
+          vim
+          wget
+          git
+          htop
+          resources
+          usbutils
+          yazi
+        ]
+        ++ optionals cfg.matugen [
+          inputs.matugen.packages.${stdenv.hostPlatform.system}.default
+        ]
+        ++ optionals cfg.android-tools [
+          android-tools
+          scrcpy
+        ];
 
       sessionVariables = {
         XDG_CACHE_HOME = "$HOME/.cache";

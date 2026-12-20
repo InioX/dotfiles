@@ -7,10 +7,12 @@
   ...
 }:
 with lib;
-with lib.zenyte; let
+with lib.zenyte;
+let
   cfg = config.zenyte.system.networking;
 in {
   options.zenyte.system.networking = {
+    enable = mkBoolOpt true "Whether to enable management of networking.";
     bluetooth = mkBoolOpt false "Whether to enable bluetooth.";
   };
 
@@ -30,12 +32,6 @@ in {
     #     };
     #   };
     # };
-
-    boot.kernelParams = [
-      "rtw89_pci.disable_aspm_l1=Y"
-      "rtw89_pci.disable_aspm_l1ss=Y"
-      "rtw89_core.disable_ps_mode=Y"
-    ];
 
     networking = {
       hostName = hostName;

@@ -6,10 +6,12 @@
   ...
 }:
 with lib;
-with lib.zenyte; let
+with lib.zenyte;
+let
   cfg = config.zenyte.system.nix;
 in {
   options.zenyte.system.nix = {
+    enable = mkBoolOpt true "Whether to enable management of nix.";
   };
 
   config = {
