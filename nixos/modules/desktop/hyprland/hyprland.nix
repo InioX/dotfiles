@@ -9,12 +9,9 @@
   ...
 }:
 with lib;
-with lib.zenyte; let
+with lib.zenyte;
+let
   cfg = config.zenyte.desktop.hyprland;
-  wallpaper =
-    if builtins.hasAttr "wallpaper" options.zenyte.system.hosts.${hostName}
-    then config.zenyte.system.hosts.${hostName}.wallpaper
-    else default.wallpaper;
   # hyprland-scroll-overview = (pkgs.callPackage inputs.hyprland-scroll-overview { });
 in {
   options.zenyte.desktop.hyprland = {

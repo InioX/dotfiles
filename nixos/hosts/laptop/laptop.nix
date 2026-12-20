@@ -24,15 +24,6 @@ with lib.zenyte; {
 
   zenyte.home.extraOptions.programs.obs-studio.enable = true;
 
-  zenyte.system.hosts.laptop = {
-    variant = "dark";
-    type = "scheme-neutral";
-    wallpaper = let
-      image = import ./wallpaper.nix;
-    in
-      zenyte.fetchImage image.url image.sha256;
-  };
-
   zenyte.presets = {
     common = enabled;
     development = enabled;

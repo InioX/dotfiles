@@ -8,10 +8,10 @@
   hostName,
   ...
 }:
-with lib; let
+with lib;
+let
   sysConfig = config;
   cfg = sysConfig.zenyte.home;
-  wallpaper = config.zenyte.system.hosts.${hostName}.wallpaper or default.wallpaper;
 in {
   imports = with inputs; [
     home-manager.nixosModules.home-manager
@@ -84,7 +84,8 @@ in {
           (mkAliasDefinitions options.zenyte.home.extraOptions)
 
           {
-            home.file = (processFiles default.configFolder sysConfig.zenyte.home.file)
+            home.file =
+              (processFiles default.configFolder sysConfig.zenyte.home.file)
               // (processDesktopFiles default.desktopEntryFolder sysConfig.zenyte.home.desktopEntryFile);
             xdg.configFile = processFiles default.configFolder sysConfig.zenyte.home.configFile;
             xdg.dataFile = processFiles default.localFolder sysConfig.zenyte.home.dataFile;
@@ -102,8 +103,8 @@ in {
             };
 
             home.file."pics/icon.jpg".source = pkgs.fetchurl {
-                url = "https://avatars.githubusercontent.com/u/81521595?v=4";
-                sha256 = "sha256-N55B0KWROQ3nOqPk908yrCRy9B4FM3/OmxuHDVgtius=";
+              url = "https://avatars.githubusercontent.com/u/81521595?v=4";
+              sha256 = "sha256-N55B0KWROQ3nOqPk908yrCRy9B4FM3/OmxuHDVgtius=";
             };
 
             # Setup basic directories
