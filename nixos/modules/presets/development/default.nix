@@ -6,7 +6,8 @@
   ...
 }:
 with lib;
-with lib.zenyte; let
+with lib.zenyte;
+let
   cfg = config.zenyte.presets.development;
 in {
   options.zenyte.presets.development = {
@@ -14,30 +15,7 @@ in {
   };
 
   config = mkIf cfg.enable {
-    programs.zoxide.enable = true;
-    programs.zoxide.enableFishIntegration = true;
-
-    zenyte.home.extraOptions.programs = {
-      direnv = {
-        enable = true;
-        enableBashIntegration = true; # see note on other shells below
-        enableFishIntegration = true;
-        nix-direnv.enable = true;
-      };
-    };
-
     zenyte.apps = {
-      vscodium = {
-        enable = false;
-        extensions = with pkgs.vscode-extensions; [
-        ];
-      };
-      zed = {
-        enable = true;
-      };
-      helix = {
-        enable = true;
-      };
       nvim = {
         enable = true;
       };
@@ -45,6 +23,8 @@ in {
 
     zenyte.cli = {
       git = enabled;
+      zoxide = enabled;
+      direnv = enabled;
       # tmux = enabled;
     };
   };

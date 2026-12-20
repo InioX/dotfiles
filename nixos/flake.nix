@@ -89,6 +89,7 @@
     nixosConfigurations = {
       # USAGE: addNewHost <hostname>
       laptop = addNewHost "laptop";
+      server = addNewHost "server";
     };
     devShell.x86_64-linux = let
       pkgs = nixpkgs.legacyPackages.x86_64-linux;

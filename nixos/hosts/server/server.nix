@@ -25,22 +25,6 @@ with lib.zenyte; {
   networking.hostName = "server";
   networking.networkmanager.enable = true;
 
-  time.timeZone = "Europe/Prague";
-
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "cs_CZ.UTF-8";
-    LC_IDENTIFICATION = "cs_CZ.UTF-8";
-    LC_MEASUREMENT = "cs_CZ.UTF-8";
-    LC_MONETARY = "cs_CZ.UTF-8";
-    LC_NAME = "cs_CZ.UTF-8";
-    LC_NUMERIC = "cs_CZ.UTF-8";
-    LC_PAPER = "cs_CZ.UTF-8";
-    LC_TELEPHONE = "cs_CZ.UTF-8";
-    LC_TIME = "cs_CZ.UTF-8";
-  };
-
   services.xserver.enable = true;
 
   services.xserver.displayManager.startx.enable = true;
@@ -70,4 +54,19 @@ with lib.zenyte; {
   zenyte.services = {
     jellyfin = enabled;
   };
+
+  zenyte.system.matugen = false;
+  zenyte.system.defaultShell = pkgs.fish;
+  zenyte.system.locale.timeZone = "Europe/Prague";
+
+  nix.settings.trusted-users = ["root" "ini"];
+
+  zenyte.cli = {
+    starship = enabled;
+    eza = enabled;
+  };
+
+  zenyte.presets.development = enabled;
+
+  services.getty.autologinUser = "ini";
 }
