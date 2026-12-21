@@ -17,7 +17,7 @@ if status is-interactive
     alias nix-update="nh os switch ~/dev/dotfiles/nixos"
     alias develop="nix develop -c fish"
     alias reboot-windows="systemctl reboot --boot-loader-entry=auto-windows"
-    alias nix-update-server="nh os switch .#server --target-host ini@192.168.1.220"
+    alias nix-update-server="nh os switch ~/dev/dotfiles/nixos#server --target-host ini@server"
 
     function nix-run
         nix run -- "nixpkgs#$argv[1]" $argv[2..-1]

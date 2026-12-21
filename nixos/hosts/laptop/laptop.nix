@@ -89,4 +89,6 @@ with lib.zenyte; {
       enable = true;
     };
   };
+
+  services.tailscale.enable = true;
 }
